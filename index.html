@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>感情メーター | 道徳の学習</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>感情メーター</h1>
+        
+        <div class="meter-display">
+            <!-- Heart SVG -->
+            <svg id="heart-svg" class="emotion-svg pulse" viewBox="0 0 100 100" style="display: block;">
+                <defs>
+                    <linearGradient id="heart-split-gradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#4d94ff" id="heart-stop-0" />
+                        <stop offset="50%" stop-color="#4d94ff" id="heart-stop-blue" />
+                        <stop offset="50%" stop-color="#ff4d4d" id="heart-stop-red" />
+                        <stop offset="100%" stop-color="#ff4d4d" id="heart-stop-100" />
+                    </linearGradient>
+                </defs>
+                <path id="heart-path" d="M50 88.9L16.7 55.6C7.1 46 7.1 30.4 16.7 20.8 26.3 11.2 41.9 11.2 51.5 20.8L50 22.3L48.5 20.8C58.1 11.2 73.7 11.2 83.3 20.8 92.9 30.4 92.9 46 83.3 55.6L50 88.9Z" fill="#ff4d4d" />
+            </svg>
+
+            <!-- Face SVG -->
+            <svg id="face-svg" class="emotion-svg" viewBox="0 0 100 100" style="display: none;">
+                <defs>
+                    <linearGradient id="face-split-gradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="#4d94ff" id="face-stop-0" />
+                        <stop offset="50%" stop-color="#4d94ff" id="face-stop-blue" />
+                        <stop offset="50%" stop-color="#ff4d4d" id="face-stop-red" />
+                        <stop offset="100%" stop-color="#ff4d4d" id="face-stop-100" />
+                    </linearGradient>
+                </defs>
+                <!-- Face Circle -->
+                <circle cx="50" cy="50" r="45" fill="#ff4d4d" id="face-circle" />
+                <!-- Eyes -->
+                <g id="eyes">
+                    <path id="left-eye" d="M35 45 Q40 40 45 45" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" />
+                    <path id="right-eye" d="M55 45 Q60 40 65 45" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" />
+                </g>
+                <!-- Mouth -->
+                <path id="mouth" d="M35 70 Q50 60 65 70" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" />
+            </svg>
+        </div>
+
+        <div class="controls">
+            <!-- Emotion Pair Selector -->
+            <div class="emotion-selector-container">
+                <label for="emotion-pair">感情を選ぶ：</label>
+                <select id="emotion-pair" class="emotion-select">
+                    <option value="anger-calm">怒り ↔ 冷静</option>
+                    <option value="sad-joy">悲しみ ↔ うれしい</option>
+                    <option value="anxiety-relief">不安 ↔ 安心</option>
+                </select>
+            </div>
+
+            <!-- Shape Toggle -->
+            <div class="mode-toggle" id="mode-toggle">
+                <div class="active-glow"></div>
+                <button class="mode-btn active" data-mode="heart">ハート</button>
+                <button class="mode-btn" data-mode="face">表情</button>
+            </div>
+
+            <!-- Color Mode Toggle -->
+            <div class="mode-toggle" id="color-mode-toggle">
+                <div class="active-glow"></div>
+                <button class="mode-btn active" data-color-mode="solid">グラデーション</button>
+                <button class="mode-btn" data-color-mode="split">割合表示</button>
+            </div>
+
+            <div class="slider-container">
+                <span id="label-left" class="emotion-label">冷静</span>
+                <input type="range" id="emotion-slider" min="0" max="100" value="100">
+                <span id="label-right" class="emotion-label">怒り</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
